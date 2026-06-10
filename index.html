@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sipto — Buy & Sell Crypto</title>
+  <meta name="description" content="Sipto is a fast, secure platform to buy and sell cryptocurrency. Start trading Bitcoin, Ethereum, and more in minutes." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─────────────────────────────────────── -->
+  <header class="nav-wrap">
+    <nav class="nav">
+      <!-- LOGO: Replace logo.svg with your own file, or swap the <img> for any markup -->
+      <a href="#" class="logo" aria-label="Sipto home">
+        <img src="logo.svg" alt="Sipto" class="logo-img" id="site-logo" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#markets">Markets</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#get-started" class="btn btn-ghost">Log in</a>
+        <a href="#get-started" class="btn btn-primary">Get started</a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#how-it-works" class="mobile-link">How it works</a></li>
+      <li><a href="#markets" class="mobile-link">Markets</a></li>
+      <li><a href="#features" class="mobile-link">Features</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+    <a href="#get-started" class="btn btn-primary" style="margin-top:1.5rem;width:100%;text-align:center;">Get started</a>
+  </div>
+
+  <!-- ─── TICKER ─────────────────────────────────────── -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ─── HERO ───────────────────────────────────────── -->
+  <section class="hero" id="get-started">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">Live trading · 200+ assets</div>
+      <h1 class="hero-headline">
+        The smarter way<br />to trade crypto
+      </h1>
+      <p class="hero-sub">
+        Buy, sell and swap digital assets instantly.<br />
+        Secure. Simple. Built for everyone.
+      </p>
+      <div class="hero-actions">
+        <a href="#how-it-works" class="btn btn-primary btn-lg">Start trading</a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg">See how it works</a>
+      </div>
+    </div>
+    <div class="hero-card-wrap">
+      <div class="hero-card">
+        <div class="hc-row">
+          <span class="hc-label">You pay</span>
+          <span class="hc-currency">USD</span>
+        </div>
+        <div class="hc-amount">1,000.00</div>
+        <div class="hc-divider">
+          <span class="hc-swap-icon">⇅</span>
+        </div>
+        <div class="hc-row">
+          <span class="hc-label">You receive</span>
+          <span class="hc-currency hc-btc">BTC</span>
+        </div>
+        <div class="hc-amount hc-receive" id="heroReceive">0.01087 <span class="hc-unit">BTC</span></div>
+        <div class="hc-rate">1 BTC ≈ $91,982 <span class="hc-live">● LIVE</span></div>
+        <a href="#get-started" class="btn btn-primary" style="width:100%;margin-top:1.25rem;justify-content:center;">Buy Bitcoin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ──────────────────────────────────────── -->
+  <section class="stats-band">
+    <div class="stat">
+      <span class="stat-num" data-target="2400000">0</span>
+      <span class="stat-label">Users worldwide</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat">
+      <span class="stat-num" data-target="94" data-prefix="$" data-suffix="B+">0</span>
+      <span class="stat-label">Total volume traded</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat">
+      <span class="stat-num" data-target="200" data-suffix="+">0</span>
+      <span class="stat-label">Crypto assets</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat">
+      <span class="stat-num" data-target="99.9" data-suffix="%" data-decimal="1">0</span>
+      <span class="stat-label">Uptime guarantee</span>
+    </div>
+  </section>
+
+  <!-- ─── MARKETS ────────────────────────────────────── -->
+  <section class="section" id="markets">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Live markets</span>
+        <h2>Today's top movers</h2>
+        <p class="section-sub">Real-time prices updated every second.</p>
+      </div>
+      <div class="markets-table">
+        <div class="mt-head">
+          <span>Asset</span>
+          <span>Price</span>
+          <span>24h</span>
+          <span class="mt-col-hide">Market cap</span>
+          <span></span>
+        </div>
+        <!-- Market rows populated by JS -->
+        <div id="marketRows"></div>
+      </div>
+      <div class="markets-footer">
+        <a href="#get-started" class="btn btn-ghost">View all 200+ assets →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ───────────────────────────────── -->
+  <section class="section section-dark" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Process</span>
+        <h2>Trade in three steps</h2>
+        <p class="section-sub">From sign-up to your first trade in under five minutes.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/><path d="M13 20h14M20 13v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Create an account</h3>
+          <p>Sign up with your email. Verify your identity with a quick KYC check — takes about two minutes.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-icon">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="15" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M16 15v-2a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Add funds</h3>
+          <p>Deposit via bank transfer, card, or crypto wallet. Funds hit your account in seconds.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-icon">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/><path d="M14 26l4-8 4 4 4-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Buy or sell</h3>
+          <p>Choose your asset, set your amount, and confirm. Trades execute at live market rates, instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURES ──────────────────────────────────── -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Why Sipto</span>
+        <h2>Built for confidence</h2>
+        <p class="section-sub">Everything you need to trade smart and stay safe.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="fc-icon fc-violet">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7l-9-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Bank-grade security</h3>
+          <p>256-bit encryption, two-factor authentication, and cold storage for 95% of funds.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon fc-cyan">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Instant execution</h3>
+          <p>Our matching engine processes trades in milliseconds. No slippage on standard orders.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon fc-violet">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>24/7 support</h3>
+          <p>Real humans, around the clock. Average response time under three minutes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon fc-cyan">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Multi-platform</h3>
+          <p>Trade from desktop, mobile web, or our native apps for iOS and Android. Always in sync.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon fc-violet">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8M12 8l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Low fees</h3>
+          <p>Transparent 0.1% maker / 0.2% taker fees. No hidden charges, ever.</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon fc-cyan">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 3h18v4H3zM3 10h18v4H3zM3 17h18v4H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Advanced charts</h3>
+          <p>Professional-grade TradingView charts, order books, and depth analysis baked in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA BAND ───────────────────────────────────── -->
+  <section class="cta-band">
+    <div class="cta-glow"></div>
+    <div class="cta-content">
+      <h2>Ready to start trading?</h2>
+      <p>Join over 2.4 million people already on Sipto. No minimums, no lock-ins.</p>
+      <a href="#get-started" class="btn btn-primary btn-lg">Create free account</a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────── -->
+  <!--
+    ╔══════════════════════════════════════════╗
+    ║   CONTACT DETAILS — edit values below   ║
+    ╚══════════════════════════════════════════╝
+  -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <img src="logo.svg" alt="Sipto" class="logo-img" style="filter:brightness(10)" />
+        </a>
+        <p class="footer-tagline">The smarter way to trade crypto.</p>
+        <div class="footer-socials">
+          <!-- ↓ Replace href values with your real social URLs -->
+          <a href="https://twitter.com/sipto_co" aria-label="Twitter" class="social-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L2 2.25h6.894l4.265 5.633zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://t.me/sipto_co" aria-label="Telegram" class="social-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.069l-2.032 9.573c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.895.648z"/></svg>
+          </a>
+          <a href="https://linkedin.com/company/sipto" aria-label="LinkedIn" class="social-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="fl-col">
+          <h4>Company</h4>
+          <a href="#">About us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press kit</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="fl-col">
+          <h4>Products</h4>
+          <a href="#">Buy crypto</a>
+          <a href="#">Sell crypto</a>
+          <a href="#">Swap</a>
+          <a href="#">API</a>
+        </div>
+        <div class="fl-col">
+          <h4>Support</h4>
+          <a href="#">Help centre</a>
+          <a href="#">Status</a>
+          <a href="#">Fees</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="fl-col">
+          <h4>Contact us</h4>
+          <!-- ↓ Replace with your real email address -->
+          <a href="mailto:hello@sipto.co">hello@sipto.co</a>
+          <!-- ↓ Replace with your real phone / WhatsApp -->
+          <a href="tel:+971500000000">+971 50 000 0000</a>
+          <!-- ↓ Replace with your real address -->
+          <span class="footer-addr">Dubai, UAE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Sipto. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+        <a href="#">Cookie policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

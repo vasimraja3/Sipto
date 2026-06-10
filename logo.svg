@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 36" fill="none">
+  <!-- Replace this entire file with your own logo SVG or use an <img> tag pointing to your logo file -->
+  <!-- Simple wordmark placeholder -->
+  <rect x="0" y="8" width="20" height="20" rx="5" fill="#7B4FFF"/>
+  <path d="M7 18 L10 14 L13 18 L10 22 Z" fill="#00E5FF"/>
+  <text x="28" y="25" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#F0F4FF" letter-spacing="-0.5">sipto</text>
+  <text x="88" y="25" font-family="Space Grotesk, sans-serif" font-weight="400" font-size="12" fill="#7B4FFF">.co</text>
+</svg>
